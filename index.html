@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baromètre PasseGo — 9 mars 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
+:root{
+  --bg:#ffffff;--bg2:#f8fafc;--bg3:#f1f5f9;
+  --accent:#3b82f6;--accent2:#6366f1;--accent3:#8b5cf6;
+  --green:#10b981;--green-bg:rgba(16,185,129,.08);--green-border:rgba(16,185,129,.3);
+  --yellow:#f59e0b;--yellow-bg:rgba(245,158,11,.08);--yellow-border:rgba(245,158,11,.3);
+  --red:#ef4444;--red-bg:rgba(239,68,68,.08);--red-border:rgba(239,68,68,.3);
+  --blue-bg:rgba(59,130,246,.08);--blue-border:rgba(59,130,246,.3);
+  --text:#0f172a;--text2:#475569;--border:rgba(0,0,0,.08);--muted:#94a3b8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:14px;line-height:1.7;overflow-x:hidden;}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .7s ease,transform .7s ease;}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .7s ease,transform .7s ease;}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+.stagger>*{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;}
+.stagger.visible>*:nth-child(1){opacity:1;transform:none;transition-delay:.05s;}
+.stagger.visible>*:nth-child(2){opacity:1;transform:none;transition-delay:.15s;}
+.stagger.visible>*:nth-child(3){opacity:1;transform:none;transition-delay:.25s;}
+.stagger.visible>*:nth-child(4){opacity:1;transform:none;transition-delay:.35s;}
+.stagger.visible>*:nth-child(5){opacity:1;transform:none;transition-delay:.45s;}
+.stagger.visible>*:nth-child(6){opacity:1;transform:none;transition-delay:.55s;}
+.stagger.visible>*:nth-child(7){opacity:1;transform:none;transition-delay:.65s;}
+.stagger.visible>*:nth-child(8){opacity:1;transform:none;transition-delay:.75s;}
+.stagger.visible>*:nth-child(9){opacity:1;transform:none;transition-delay:.85s;}
+
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent3));z-index:200;transition:width .1s;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-brand{display:flex;align-items:center;gap:10px;}
+.nav-brand img{width:28px;height:28px;object-fit:contain;border-radius:6px;}
+.nav-logo{font-size:13px;font-weight:800;letter-spacing:1px;}
+.nav-logo .passe{color:#2D2D2D;}
+.nav-logo .go{color:#1B7A3D;padding-right:2px;}
+.nav-links{display:flex;gap:6px;}
+.nav-links a{font-size:11px;font-weight:600;color:var(--text2);text-decoration:none;padding:6px 12px;border-radius:8px;transition:background .2s,color .2s;}
+.nav-links a:hover{background:var(--blue-bg);color:var(--accent);}
+.nav-premium-badge{font-size:10px;font-weight:700;letter-spacing:1px;background:linear-gradient(135deg,rgba(239,68,68,.12),rgba(239,68,68,.06));border:1px solid rgba(239,68,68,.35);color:#dc2626;padding:4px 12px;border-radius:100px;display:flex;align-items:center;gap:6px;}
+.nav-premium-badge::before{content:'⚔️';font-size:9px;}
+
+/* COVER */
+.cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 40px 80px;text-align:center;position:relative;overflow:hidden;}
+.cover-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(59,130,246,.07) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 80% 80%,rgba(239,68,68,.04) 0%,transparent 60%);}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.04) 1px,transparent 1px);background-size:60px 60px;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:float 8s ease-in-out infinite;}
+.orb1{width:400px;height:400px;background:rgba(59,130,246,.06);top:-100px;left:-100px;}
+.orb2{width:300px;height:300px;background:rgba(239,68,68,.04);bottom:-50px;right:-50px;animation-delay:-4s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-30px);}}
+.logo-img{position:relative;z-index:2;margin-bottom:28px;width:90px;height:90px;object-fit:contain;border-radius:16px;animation:fadeDown .8s ease .1s both;}
+.cover-badge{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(239,68,68,.1),rgba(239,68,68,.05));border:1px solid rgba(239,68,68,.35);color:#dc2626;padding:8px 20px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;animation:fadeDown .8s ease .2s both;}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:#dc2626;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.8);}}
+.cover-logo{position:relative;z-index:2;font-size:12px;font-weight:800;letter-spacing:4px;text-transform:uppercase;margin-bottom:20px;animation:fadeDown .8s ease .3s both;}
+.cover-logo .passe{color:#2D2D2D;}
+.cover-logo .go{color:#1B7A3D;padding-right:2px;}
+.cover h1{position:relative;z-index:2;font-family:'Playfair Display',serif;font-size:clamp(52px,7vw,90px);font-weight:900;line-height:1.05;background:linear-gradient(135deg,#1e3a8a 0%,#3b82f6 40%,#6366f1 70%,#8b5cf6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px;animation:fadeUp .9s ease .4s both;}
+.cover-sub{position:relative;z-index:2;font-size:16px;color:var(--text2);margin-bottom:40px;font-style:italic;animation:fadeUp .9s ease .5s both;}
+.saison-pill{position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px;background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.3);border-radius:100px;padding:10px 24px;margin-bottom:20px;animation:fadeUp .9s ease .55s both;}
+.saison-pill-icon{font-size:18px;}
+.saison-pill-text{font-size:13px;font-weight:700;color:#dc2626;}
+.saison-pill-sub{font-size:12px;color:var(--text2);}
+.signal-pct{font-size:13px;font-weight:800;color:#dc2626;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:100px;padding:2px 10px;margin-left:4px;}
+.cover-tags{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:48px;animation:fadeUp .9s ease .6s both;}
+.cover-tag{background:rgba(0,0,0,.03);border:1px solid var(--border);padding:8px 18px;border-radius:8px;font-size:12px;color:var(--text2);font-weight:500;transition:border-color .2s,color .2s;cursor:default;}
+.cover-tag:hover{border-color:rgba(59,130,246,.4);color:var(--text);}
+.cover-meta{position:relative;z-index:2;font-size:11px;color:var(--muted);letter-spacing:1.5px;animation:fadeUp .9s ease .7s both;}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.scroll-ind{position:relative;z-index:2;margin-top:32px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase;animation:fadeUp 1s ease 1s both;}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--accent),transparent);animation:scrollPulse 2s ease infinite;}
+@keyframes scrollPulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+/* SECTIONS */
+.content-section{padding:80px 40px;border-top:1px solid var(--border);}
+.inner{max-width:960px;margin:0 auto;}
+.section-header{display:flex;align-items:flex-start;gap:24px;margin-bottom:48px;}
+.section-num{font-family:'Playfair Display',serif;font-size:72px;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:.35;flex-shrink:0;}
+.section-label{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.section-header h2{font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,32px);font-weight:900;color:var(--text);line-height:1.2;}
+.section-header .en{font-size:12px;color:var(--muted);margin-top:6px;font-style:italic;}
+
+/* CARDS */
+.card{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px;transition:box-shadow .3s;}
+.card:hover{box-shadow:0 4px 24px rgba(0,0,0,.06);}
+.card-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:12px;}
+.card p{font-size:13px;color:var(--text2);margin-bottom:10px;line-height:1.7;}
+.card p:last-child{margin-bottom:0;}
+.card p strong{color:var(--text);}
+
+/* ENCADRÉ BLEU — explications débutants */
+.explainer{background:var(--blue-bg);border:1px solid var(--blue-border);border-radius:12px;padding:16px 20px;margin-top:16px;}
+.explainer-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.explainer p{font-size:12.5px;color:var(--text2);line-height:1.65;}
+.explainer p strong{color:var(--text);}
+
+/* QUOTE */
+.quote-block{border-left:3px solid var(--accent2);padding:14px 18px;background:rgba(99,102,241,.04);border-radius:0 10px 10px 0;margin:20px 0;}
+.quote-block p{font-size:14px;font-style:italic;color:var(--text);font-weight:600;}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;min-width:520px;}
+th{background:var(--bg3);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);padding:12px 16px;text-align:left;border-bottom:1px solid var(--border);}
+td{padding:12px 16px;font-size:12.5px;color:var(--text2);border-bottom:1px solid var(--border);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--bg2);}
+.bull{color:#10b981;font-weight:700;}
+.bear{color:#ef4444;font-weight:700;}
+.neu{color:#f59e0b;font-weight:700;}
+.tick{font-weight:800;color:var(--text);}
+
+/* BADGES */
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;border:1px solid;}
+.badge-green{background:var(--green-bg);color:#10b981;border-color:var(--green-border);}
+.badge-red{background:var(--red-bg);color:#ef4444;border-color:var(--red-border);}
+.badge-yellow{background:var(--yellow-bg);color:#f59e0b;border-color:var(--yellow-border);}
+.badge-blue{background:var(--blue-bg);color:var(--accent);border-color:var(--blue-border);}
+
+/* REGIME BOX */
+.regime-banner{background:linear-gradient(135deg,rgba(239,68,68,.06),rgba(239,68,68,.02));border:1px solid rgba(239,68,68,.25);border-radius:20px;padding:32px;text-align:center;margin-bottom:32px;}
+.regime-icon{font-size:44px;margin-bottom:10px;}
+.regime-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#dc2626;margin-bottom:6px;}
+.regime-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--text);margin-bottom:8px;}
+.regime-sub{font-size:13px;color:var(--text2);max-width:520px;margin:0 auto;}
+.regime-pills{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
+.rp{font-size:11px;font-weight:700;padding:5px 14px;border-radius:100px;}
+.rp-on{background:rgba(239,68,68,.08);color:#dc2626;border:1px solid rgba(239,68,68,.3);}
+.rp-off{background:var(--bg3);color:var(--muted);border:1px solid var(--border);}
+
+/* ALERT */
+.alert{background:var(--red-bg);border:1px solid var(--red-border);border-radius:14px;padding:18px 22px;display:flex;align-items:flex-start;gap:12px;margin-bottom:20px;}
+.alert-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
+.alert-title{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#dc2626;margin-bottom:4px;}
+.alert-body{font-size:13px;color:var(--text2);line-height:1.6;}
+.alert-body strong{color:var(--text);}
+.alert-yellow{background:var(--yellow-bg);border-color:var(--yellow-border);}
+.alert-yellow .alert-title{color:#92400e;}
+.alert-blue{background:var(--blue-bg);border-color:var(--blue-border);}
+.alert-blue .alert-title{color:var(--accent);}
+
+/* POSITION ROWS */
+.pos{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:12px;border:1px solid var(--border);margin-bottom:6px;background:var(--bg);transition:border-color .2s;}
+.pos:hover{border-color:rgba(59,130,246,.2);}
+.pos-left{display:flex;align-items:center;gap:12px;}
+.pos-tick{font-size:14px;font-weight:800;color:var(--text);min-width:70px;}
+.pos-name{font-size:11px;color:var(--muted);}
+.pos-weight{font-size:11px;font-weight:700;color:var(--accent);background:var(--blue-bg);padding:2px 8px;border-radius:6px;}
+.pos-right{display:flex;align-items:center;gap:24px;flex-shrink:0;}
+.pos-prices{text-align:right;}
+.pos-cur{font-size:13px;font-weight:700;color:var(--text);}
+.pos-buy{font-size:11px;color:var(--muted);}
+.pos-rend{font-size:14px;font-weight:900;min-width:72px;text-align:right;}
+.pos-up{color:#10b981;}
+.pos-dn{color:#ef4444;}
+.pos-section-title{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:28px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+
+/* GRID */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+
+/* VOYANTS */
+.voyant-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.voyant{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:22px;text-align:center;}
+.voyant-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.voyant-val{font-size:26px;font-weight:900;color:var(--text);}
+.voyant-change{font-size:12px;font-weight:700;margin-top:4px;}
+.voyant-note{font-size:11px;color:var(--muted);margin-top:6px;}
+.v-red{color:#ef4444;}
+.v-yellow{color:#f59e0b;}
+.v-green{color:#10b981;}
+
+/* CALENDAR */
+.cal{display:flex;flex-direction:column;gap:8px;}
+.cal-item{display:flex;gap:16px;padding:14px 18px;background:var(--bg);border:1px solid var(--border);border-radius:12px;}
+.cal-date{font-size:11px;font-weight:700;color:var(--accent);min-width:56px;flex-shrink:0;}
+.cal-event{font-size:13px;font-weight:600;color:var(--text);}
+.cal-note{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* PLAN D'ACTION */
+.action-list{display:flex;flex-direction:column;gap:12px;}
+.action-item{display:flex;gap:14px;padding:16px 20px;background:var(--bg);border:1px solid var(--border);border-radius:14px;}
+.action-num{font-size:13px;font-weight:900;color:var(--accent);background:var(--blue-bg);border:1px solid var(--blue-border);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.action-text{font-size:13px;color:var(--text2);line-height:1.65;}
+.action-text strong{color:var(--text);}
+
+/* HIERARCHIE */
+.hier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;}
+.hier{border-radius:14px;padding:20px;border:1px solid;}
+.hier-h{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.hier-val{font-size:16px;font-weight:800;color:var(--text);margin-bottom:6px;}
+.hier-desc{font-size:12px;color:var(--text2);}
+.hier-warn{background:var(--yellow-bg);border-color:var(--yellow-border);}
+.hier-warn .hier-h{color:#92400e;}
+.hier-confirm{background:var(--red-bg);border-color:var(--red-border);}
+.hier-confirm .hier-h{color:#dc2626;}
+.hier-watch{background:var(--blue-bg);border-color:var(--blue-border);}
+.hier-watch .hier-h{color:var(--accent);}
+
+/* NEXT REPORT */
+.next-report{background:linear-gradient(135deg,rgba(59,130,246,.08),rgba(99,102,241,.06));border:1px solid var(--blue-border);border-radius:18px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;}
+.next-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+.next-title{font-size:16px;font-weight:800;color:var(--text);margin-bottom:4px;}
+.next-sub{font-size:13px;color:var(--text2);}
+.next-icon{font-size:32px;}
+
+/* FOOTER */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:80px 40px;text-align:center;position:relative;overflow:hidden;}
+.footer::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 100%,rgba(59,130,246,.04),transparent);}
+.footer-logo{position:relative;font-size:13px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+.footer p{position:relative;font-size:12px;color:var(--muted);margin-bottom:6px;}
+.footer .disclaimer{position:relative;max-width:640px;margin:28px auto 0;padding:18px 24px;background:rgba(0,0,0,.03);border:1px solid var(--border);border-radius:12px;font-size:11px;color:var(--muted);line-height:1.7;}
+.footer .sources{position:relative;max-width:640px;margin:12px auto 0;font-size:10px;color:var(--muted);line-height:1.8;}
+
+@media(max-width:700px){
+  nav{padding:12px 20px;}.nav-links{display:none;}
+  .cover{padding:100px 24px 60px;}
+  .content-section{padding:60px 24px;}
+  .section-header{flex-direction:column;gap:8px;}
+  .section-num{font-size:48px;}
+  .two-col,.three-col,.voyant-grid,.hier-grid{grid-template-columns:1fr;}
+  .pos-right{gap:12px;}
+  .next-report{flex-direction:column;}
+  th,td{padding:10px 12px;}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-brand">
+    <img src="https://raw.githubusercontent.com/PasseGo-Ca/regimeradar101/main/Logo%20PasseGo.jpg" alt="PasseGo" onerror="this.style.display='none'">
+    <div class="nav-logo"><span class="passe">Passe</span><span class="go">Go</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#s1">Régime</a>
+    <a href="#s2">Signaux</a>
+    <a href="#s3">Marchés</a>
+    <a href="#s4">Volatilité</a>
+    <a href="#s5">Mag 7</a>
+    <a href="#s6">Secteurs</a>
+    <a href="#s7">Monde</a>
+    <a href="#s8">CFTC</a>
+    <a href="#s9">Portefeuille</a>
+    <a href="#s10">Plan d'action</a>
+  </div>
+  <div class="nav-premium-badge">Salle de Guerre · Premium</div>
+</nav>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover-bg"></div>
+  <div class="grid-bg"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <img src="https://raw.githubusercontent.com/PasseGo-Ca/regimeradar101/main/Logo%20PasseGo.jpg" alt="PasseGo" class="logo-img" onerror="this.style.display='none'">
+  <div class="cover-badge"><div class="badge-dot"></div>Salle de Guerre · Rapport du jour</div>
+  <div class="cover-logo"><span class="passe">Passe</span><span class="go">Go</span></div>
+  <h1>Baromètre<br>PasseGo</h1>
+  <p class="cover-sub">Lundi 9 mars 2026 · Mise à jour finale 11h30 EST · 18 sources compilées</p>
+
+  <div class="saison-pill">
+    <div class="saison-pill-icon">🍂</div>
+    <div>
+      <div class="saison-pill-text">SAISON : AUTOMNE TRIPLE — Croissance ↓ · Inflation ↑</div>
+      <div class="saison-pill-sub">Confirmé Q1 + Q2 + Q3 2026 — Confiance <span class="signal-pct">85%+</span></div>
+    </div>
+  </div>
+
+  <div class="cover-tags">
+    <span class="cover-tag">Régime Automne Triple</span>
+    <span class="cover-tag">Correction 09h04 — 3 indices BEAR</span>
+    <span class="cover-tag">WTI &gt; 100$ · Détroit d'Hormuz</span>
+    <span class="cover-tag">Mag 7+2 — 8/9 en BEAR</span>
+    <span class="cover-tag">Volatilité cluster extrême</span>
+    <span class="cover-tag">Portefeuille PasseGo complet</span>
+  </div>
+
+  <div class="cover-meta">9 MARS 2026 · SALLE DE GUERRE · PASSEGO</div>
+  <div class="scroll-ind"><span>Défiler</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- S1 : RÉGIME -->
+<section id="s1" class="content-section" style="background:var(--bg);">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num reveal-left">01</div>
+      <div class="reveal-right">
+        <div class="section-label">Macroéconomie</div>
+        <h2>Régime : AUTOMNE Triple — Q1+Q2+Q3 2026</h2>
+        <div class="en">Economic regime — Stagflation confirmed for 9 consecutive months</div>
+      </div>
+    </div>
+
+    <div class="regime-banner reveal">
+      <div class="regime-icon">🍂</div>
+      <div class="regime-label">Régime actuel · RegimeRadar CIP</div>
+      <div class="regime-title">AUTOMNE TRIPLE CONFIRMÉ</div>
+      <div class="regime-sub">Croissance qui décélère + Inflation qui accélère. Sur 103 trimestres depuis 1998, seulement 32 ont été en AUTOMNE. Trois consécutifs signifie que la stagflation s'installe durablement.</div>
+      <div class="regime-pills">
+        <span class="rp rp-on">🍂 Q1 2026 CONFIRMÉ</span>
+        <span class="rp rp-on">🍂 Q2 2026 NOWCAST</span>
+        <span class="rp rp-on">🍂 Q3 2026 NOWCAST</span>
+        <span class="rp rp-off">❓ Q4 2026 INDÉTERMINÉ</span>
+      </div>
+    </div>
+
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Trimestre</th><th>Régime</th><th>CPI Nowcast</th><th>Confiance</th><th>Statut</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Q1 2026 (actuel)</strong></td><td class="bear">🍂 AUTOMNE</td><td>2.86%</td><td>85%+</td><td><span class="badge badge-red">CONFIRMÉ</span></td></tr>
+          <tr><td>Q2 2026</td><td class="bear">🍂 AUTOMNE</td><td>2.96% est.</td><td>Élevé</td><td><span class="badge badge-yellow">NOWCAST +60 bps</span></td></tr>
+          <tr><td>Q3 2026</td><td class="bear">🍂 AUTOMNE</td><td>Accélère</td><td>Élevé</td><td><span class="badge badge-yellow">NOWCAST</span></td></tr>
+          <tr><td>Q4 2026</td><td class="neu">❓ À surveiller</td><td>—</td><td>—</td><td><span class="badge badge-blue">INDÉTERMINÉ</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert reveal" style="margin-top:20px;">
+      <div class="alert-icon">⛽</div>
+      <div>
+        <div class="alert-title">Catalyseur principal — Pétrole · Crise du Détroit d'Hormuz</div>
+        <div class="alert-body">Le WTI a dépassé 100$ suite à la crise du Détroit d'Hormuz — une hausse de <strong>+42% en une seule semaine</strong>. Quand le pétrole dépasse 75$, l'impact inflationniste change de nature. Le CPI Nowcast de mars a bondi à 2.86% et l'estimation Q2 a sauté de <strong>+60 points de base en une semaine</strong>. Fed : 95% de probabilité de statu quo le 18 mars. Aucun soulagement monétaire avant juillet au plus tôt.</div>
+      </div>
+    </div>
+
+    <div class="explainer reveal">
+      <div class="explainer-label">📘 En termes simples</div>
+      <p>L'AUTOMNE, c'est le pire scénario économique. La croissance ralentit (moins d'emplois, moins de dépenses) pendant que les prix montent (essence, nourriture, loyers). C'est comme si votre salaire stagnait pendant que tout coûte plus cher. Un AUTOMNE triple (9 mois), c'est comme un hiver qui refuse de finir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S2 : SIGNAUX -->
+<section id="s2" class="content-section" style="background:var(--bg2);">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num reveal-left">02</div>
+      <div class="reveal-right">
+        <div class="section-label">Correction critique — 09h04 EST</div>
+        <h2>SPX + RUT passent de BULL à BEAR en Trend</h2>
+        <div class="en">Signal correction — First time all 3 US indices simultaneously bearish since AUTOMNE began</div>
+      </div>
+    </div>
+
+    <div class="alert reveal">
+      <div class="alert-icon">🚨</div>
+      <div>
+        <div class="alert-title">Convergence totale — RegimeRadar + Hedgeye + MFR</div>
+        <div class="alert-body">Pour la première fois depuis le début du régime AUTOMNE, les trois indices américains principaux (SPX, Nasdaq, Russell) sont <strong>simultanément en Trend BEAR</strong>. La convergence des 3 sources est totale.</div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Actif</th><th>Trade</th><th>Trend</th><th>Tail</th><th>Statut</th><th>RR</th><th>HE</th><th>MFR</th></tr></thead>
+        <tbody>
+          <tr><td class="tick">SPX</td><td class="bear">BEAR</td><td class="bear">BEAR</td><td>—</td><td><span class="badge badge-red">MAUVAIS</span></td><td class="bear">BEAR</td><td class="bear">BEAR</td><td class="bear">BEAR</td></tr>
+          <tr><td class="tick">NASDAQ</td><td class="bear">BEAR</td><td class="bear">BEAR</td><td>—</td><td><span class="badge badge-red">MAUVAIS</span></td><td class="bear">BEAR</td><td class="bear">BEAR</td><td class="bear">BEAR</td></tr>
+          <tr><td class="tick">RUT / IWM</td><td class="bear">BEAR</td><td class="bear">BEAR</td><td>—</td><td><span class="badge badge-red">MAUVAIS</span></td><td class="bear">BEAR</td><td class="bear">BEAR</td><td class="bear">BEAR</td></tr>
+          <tr><td class="tick">DAX</td><td class="bear">BEAR</td><td class="bear">BEAR</td><td>—</td><td><span class="badge badge-red">MAUVAIS</span></td><td class="bear">BEAR</td><td class="bear">BEAR</td><td class="bear">BEAR</td></tr>
+          <tr><td class="tick">HYG</td><td class="bear">BEAR</td><td class="bear">BEAR</td><td>—</td><td><span class="badge badge-red">MAUVAIS</span></td><td class="bear">BEAR</td><td class="bear">BEAR</td><td class="bear">BEAR</td></tr>
+          <tr><td class="tick">XLK</td><td class="bear">BEAR</td><td class="bear">BEAR</td><td>—</td><td><span class="badge badge-red">MAUVAIS</span></td><td class="bear">BEAR</td><td class="bear">BEAR</td><td class="bear">BEAR</td></tr>
+          <tr><td class="tick">WTI</td><td class="bull">BULL</td><td class="bull">BULL</td><td class="bull">BULL</td><td><span class="badge badge-green">SIGNAL FORT</span></td><td class="bull">BULL</td><td class="bull">BULL</td><td class="bull">BULL</td></tr>
+          <tr><td class="tick">OR (GLD)</td><td class="bull">BULL</td><td class="bull">BULL</td><td class="bull">BULL</td><td><span class="badge badge-green">SIGNAL FORT</span></td><td class="bull">BULL</td><td class="bull">BULL</td><td class="bull">BULL</td></tr>
+          <tr><td class="tick">VIX</td><td class="bull">BULL</td><td class="bull">BULL</td><td>—</td><td><span class="badge badge-yellow">CONFIRMÉ</span></td><td class="bull">BULL</td><td class="bull">BULL</td><td class="bull">BULL</td></tr>
+          <tr><td class="tick">BTC</td><td class="bear">BEAR</td><td class="bear">BEAR</td><td>—</td><td><span class="badge badge-red">MAUVAIS</span></td><td class="bear">BEAR</td><td class="bear">BEAR</td><td class="bear">BEAR</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="explainer reveal">
+      <div class="explainer-label">📘 La hiérarchie des signaux</div>
+      <p>Notre cadre utilise une hiérarchie stricte. Quand un signal <strong>Trade</strong> casse (horizon 3 semaines) : feu jaune. Quand <strong>Trade + Trend</strong> cassent ensemble : feu orange. Quand les trois cassent (<strong>Trade + Trend + Tail</strong>) : fatal — sortez du véhicule. La préservation du capital prime sur toute conviction.</p>
+    </div>
+
+    <div class="pos-section-title reveal">Changements de signaux — Alertes de la semaine</div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Actif</th><th>Ancien signal</th><th>Nouveau signal</th><th>Impact</th></tr></thead>
+        <tbody>
+          <tr><td class="tick">NVDA</td><td class="bull">BULL</td><td class="bear">BEAR</td><td>Retourner position</td></tr>
+          <tr><td class="tick">AAPL</td><td class="neu">NEUTRE</td><td class="bear">BEAR</td><td>Détérioration</td></tr>
+          <tr><td class="tick">GOOGL</td><td class="neu">NEUTRE</td><td class="bear">BEAR</td><td>Détérioration</td></tr>
+          <tr><td class="tick">NFLX</td><td class="bear">BEAR</td><td class="bull">BULL</td><td>Retournement haussier ✓</td></tr>
+          <tr><td class="tick">HYG</td><td>—</td><td class="bear">BEAR</td><td>Stress crédit confirmé</td></tr>
+          <tr><td class="tick">RUT (IWM)</td><td class="bull">BULL</td><td class="bear">BEAR (Trade+Trend)</td><td>Signal mauvais</td></tr>
+          <tr><td class="tick">XLU</td><td class="bull">BULL (OutBucket)</td><td class="neu">NEUTRE</td><td>Perte de momentum</td></tr>
+          <tr><td class="tick">NATGAS</td><td class="bear">BEAR</td><td class="neu">NEUTRE</td><td>Stabilisation</td></tr>
+          <tr><td class="tick">DAX</td><td>—</td><td class="bear">BEAR (Trade+Trend)</td><td>Europe — effondrement</td></tr>
+          <tr><td class="tick">SPMO</td><td>—</td><td class="bear">BEAR (OutBucket)</td><td>Momentum cassé</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="explainer reveal">
+      <div class="explainer-label">📘 En termes simples</div>
+      <p>Le OutBucket, c'est comme une liste d'attente. Quand un actif y entre, il est retiré du suivi actif parce que son signal ne justifie plus une position. NFLX est le seul titre à passer de BEAR à BULL — son profil historique en AUTOMNE est positif (rendement attendu de 11% avec 65% de probabilité positive).</p>
+    </div>
+  </div>
+</section>
+
+<!-- S3 : FOURCHETTES -->
+<section id="s3" class="content-section" style="background:var(--bg);">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num reveal-left">03</div>
+      <div class="reveal-right">
+        <div class="section-label">Fourchettes de prix</div>
+        <h2>Mise à jour — 9 mars 2026</h2>
+        <div class="en">Price ranges — Significantly widened, unprecedented since 2008</div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-title">📊 Explosion des fourchettes — Jamais vu depuis 2008</div>
+      <p>Les fourchettes se sont considérablement élargies. La fourchette WTI est passée à <strong>74–119$</strong> — un écart de 45$ représentant environ 60% de la valeur du baril.</p>
+    </div>
+
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Actif</th><th>Achat</th><th>Vente</th><th>Clôture</th><th>Tendance</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td class="tick">SPX</td><td>6 636</td><td>6 872</td><td>6 740</td><td class="bear">BEAR</td><td>Corrigé 09h04</td></tr>
+          <tr><td class="tick">NASDAQ</td><td>22 030</td><td>22 881</td><td>22 387</td><td class="bear">BEAR</td><td>Trade+Trend cassés</td></tr>
+          <tr><td class="tick">RUT</td><td>2 477</td><td>2 626</td><td>2 525</td><td class="bear">BEAR</td><td>Corrigé 09h04</td></tr>
+          <tr><td class="tick">UST 10Y</td><td>3.96%</td><td>4.20%</td><td>4.13%</td><td class="bear">BEAR</td><td>Stop TLT si &gt;4.20%</td></tr>
+          <tr><td class="tick">HYG</td><td>79.51</td><td>80.37</td><td>79.69</td><td class="bear">BEAR</td><td>Crédit stress</td></tr>
+          <tr><td class="tick">VIX</td><td>20.21</td><td>32.57</td><td>29.49</td><td class="bull">BULL</td><td>⚠ Seuil 30 = danger</td></tr>
+          <tr><td class="tick">USD</td><td>98.01</td><td>99.93</td><td>99.23</td><td class="bull">BULL</td><td>Breakout</td></tr>
+          <tr><td class="tick">CAD/USD</td><td>0.728</td><td>0.740</td><td>0.739</td><td class="bull">BULL</td><td>Confirmé</td></tr>
+          <tr><td class="tick">WTI</td><td>74.00$</td><td>119.00$</td><td>91.27$</td><td class="bull">BULL</td><td>+35% / semaine</td></tr>
+          <tr><td class="tick">Brent</td><td>79.00$</td><td>123.00$</td><td>92.87$</td><td class="bull">BULL</td><td>Hormuz</td></tr>
+          <tr><td class="tick">Or</td><td>5 009$</td><td>5 334$</td><td>5 091$</td><td class="bull">BULL</td><td>Confirmé ✓</td></tr>
+          <tr><td class="tick">Argent</td><td>79$</td><td>94$</td><td>84$</td><td class="bull">BULL</td><td>Confirmé</td></tr>
+          <tr><td class="tick">Cuivre</td><td>5.66</td><td>6.05</td><td>5.79</td><td class="bull">BULL</td><td>MFR diverge</td></tr>
+          <tr><td class="tick">BTC</td><td>64 005</td><td>72 701</td><td>67 619</td><td class="bear">BEAR</td><td>Pas de position</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="explainer reveal">
+      <div class="explainer-label">📘 En termes simples</div>
+      <p>La fourchette de prix, c'est la zone dans laquelle un actif devrait se négocier à court terme (les 3 prochaines semaines). Le bas = niveau d'achat potentiel, le haut = niveau de vente. Quand la fourchette est très large (pétrole à 74–119$), le marché est très incertain et les mouvements seront violents.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S4 : VOLATILITÉ -->
+<section id="s4" class="content-section" style="background:var(--bg2);">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num reveal-left">04</div>
+      <div class="reveal-right">
+        <div class="section-label">Volatilité</div>
+        <h2>Cluster extrême — Toutes les mesures en alerte simultanément</h2>
+        <div class="en">Volatility cluster — Rare systemic stress signal not seen since 2020</div>
+      </div>
+    </div>
+
+    <div class="voyant-grid stagger">
+      <div class="voyant">
+        <div class="voyant-label">VIX · Actions</div>
+        <div class="voyant-val v-red">29.49</div>
+        <div class="voyant-change v-red">+63.8% /mois</div>
+        <div class="voyant-note">⚠ Seuil 30 = zone de danger</div>
+      </div>
+      <div class="voyant">
+        <div class="voyant-label">RVX · Russell</div>
+        <div class="voyant-val v-red">32.63</div>
+        <div class="voyant-change v-red">+48.1% /mois</div>
+        <div class="voyant-note">Au-dessus du VIX</div>
+      </div>
+      <div class="voyant">
+        <div class="voyant-label">NasVol · Tech</div>
+        <div class="voyant-val v-red">34.44</div>
+        <div class="voyant-change v-red">+46.1% /mois</div>
+        <div class="voyant-note">Plus haut du cluster</div>
+      </div>
+      <div class="voyant">
+        <div class="voyant-label">OVX · Pétrole</div>
+        <div class="voyant-val v-red">114.08</div>
+        <div class="voyant-change v-red">+102.7% /mois</div>
+        <div class="voyant-note">&gt;100 = niveau extrême rare</div>
+      </div>
+      <div class="voyant">
+        <div class="voyant-label">MOVE · Obligations</div>
+        <div class="voyant-val v-yellow">81.26</div>
+        <div class="voyant-change v-yellow">+37.0% /mois</div>
+        <div class="voyant-note">Spike obligataire</div>
+      </div>
+      <div class="voyant">
+        <div class="voyant-label">FX Vol · Devises</div>
+        <div class="voyant-val v-yellow">8.49</div>
+        <div class="voyant-change v-yellow">+15.1% /mois</div>
+        <div class="voyant-note">Devises en stress</div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:20px;">
+      <div class="card-title">⚡ Gamma négatif — GVT : -14.44</div>
+      <p>Les teneurs de marché <strong>amplifient les mouvements</strong> au lieu de les atténuer. La prime de risque de volatilité (VRP) est au <strong>99e percentile sur 30 ans</strong>. Historiquement, le SPX est plus haut 10 jours plus tard dans 76% des cas — mais les exceptions sont dévastatrices (2001, 2009, 2020).</p>
+    </div>
+
+    <div class="explainer reveal">
+      <div class="explainer-label">📘 Le pendule</div>
+      <p>Imaginez un pendule. Normalement, quelqu'un le retient pour qu'il ne bouge pas trop (gamma positif). En ce moment, c'est l'inverse — quelqu'un pousse le pendule plus fort à chaque oscillation (gamma négatif). Les mouvements de marché seront plus <strong>violents et imprévisibles</strong> cette semaine.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S5 : MAG 7 + CRÉDIT -->
+<section id="s5" class="content-section" style="background:var(--bg);">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num reveal-left">05</div>
+      <div class="reveal-right">
+        <div class="section-label">Mag 7+2 &amp; Crédit</div>
+        <h2>8 sur 9 méga-capitalisations en BEAR · Stress crédit confirmé</h2>
+        <div class="en">Mega-caps &amp; credit — Historic breadth deterioration</div>
+      </div>
+    </div>
+
+    <div class="alert reveal">
+      <div class="alert-icon">🏔</div>
+      <div>
+        <div class="alert-title">Historique — 8/9 méga-caps simultanément en BEAR</div>
+        <div class="alert-body">Seul NFLX tient un signal BULL. NVDA et AAPL apparaissent en Signal Fort dans le screener RegimeRadar, mais sont BEAR chez Hedgeye ET MFR. <strong>Le régime prime sur le technique — ces signaux ne sont PAS actionnables.</strong></div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Titre</th><th>Prix</th><th>Tendance</th><th>QTD</th><th>PE NTM</th></tr></thead>
+        <tbody>
+          <tr><td class="tick">MSFT</td><td>409$</td><td class="bear">BEAR</td><td style="color:#ef4444;font-weight:700;">-15.4%</td><td>23.3x</td></tr>
+          <tr><td class="tick">AAPL</td><td>257$</td><td class="bear">BEAR</td><td style="color:#ef4444;font-weight:700;">-5.3%</td><td>30.0x</td></tr>
+          <tr><td class="tick">AMZN</td><td>213$</td><td class="bear">BEAR</td><td style="color:#ef4444;font-weight:700;">-7.6%</td><td>27.7x</td></tr>
+          <tr><td class="tick">META</td><td>634$</td><td class="bear">BEAR</td><td style="color:#ef4444;font-weight:700;">-2.3%</td><td>21.8x</td></tr>
+          <tr><td class="tick">GOOGL</td><td>299$</td><td class="bear">BEAR</td><td style="color:#ef4444;font-weight:700;">-4.7%</td><td>26.1x</td></tr>
+          <tr><td class="tick">NFLX</td><td>99$</td><td class="bull">BULL ✓</td><td style="color:#10b981;font-weight:700;">+5.6%</td><td>31.6x</td></tr>
+          <tr><td class="tick">TSLA</td><td>388$</td><td class="bear">BEAR</td><td style="color:#ef4444;font-weight:700;">-11.8%</td><td>200.9x</td></tr>
+          <tr><td class="tick">NVDA</td><td>179$</td><td class="bear">BEAR</td><td style="color:#ef4444;font-weight:700;">-4.7%</td><td>21.3x</td></tr>
+          <tr><td class="tick">ORCL</td><td>153$</td><td class="bear">BEAR</td><td style="color:#ef4444;font-weight:700;">-21.5%</td><td>21.3x</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pos-section-title reveal">Stress crédit</div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Indicateur</th><th>Niveau</th><th>Mois</th><th>Signal</th><th>IVOL Premium</th></tr></thead>
+        <tbody>
+          <tr><td>HY OAS</td><td>2.96%</td><td style="color:#ef4444;font-weight:700;">+10.8%</td><td class="bear">BEAR</td><td style="color:#ef4444;font-weight:700;">+196%</td></tr>
+          <tr><td>BBB 10Y Spread</td><td>0.95%</td><td style="color:#ef4444;font-weight:700;">+22.9%</td><td class="bear">EN HAUSSE</td><td>—</td></tr>
+          <tr><td class="tick">HYG</td><td>79.69$</td><td>—</td><td class="bear">BEAR</td><td style="color:#ef4444;font-weight:700;">+196%</td></tr>
+          <tr><td class="tick">JNK</td><td>—</td><td>—</td><td class="bear">BEAR</td><td style="color:#ef4444;font-weight:700;">+154%</td></tr>
+          <tr><td class="tick">LQD (IG)</td><td>110.2$</td><td>—</td><td class="bull">BULL</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="explainer reveal">
+      <div class="explainer-label">📘 En termes simples</div>
+      <p>Le HY OAS mesure la prime que les investisseurs exigent pour détenir les obligations les plus risquées. Un IVOL Premium de +196% sur HYG signifie que les investisseurs paient presque <strong>3 fois plus cher que d'habitude</strong> pour se protéger — c'est un signal de panique.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S6 : SECTEURS + COMMODITÉS -->
+<section id="s6" class="content-section" style="background:var(--bg2);">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num reveal-left">06</div>
+      <div class="reveal-right">
+        <div class="section-label">Commodités &amp; Rotation sectorielle</div>
+        <h2>Épicentre inflationniste · Rotation AUTOMNE en action</h2>
+        <div class="en">Commodities &amp; sector rotation — CRB +4.53% in a single day</div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-title">🛢 CRB Commodities — Breakout parabolique · +4.53% vendredi</div>
+      <p>Le CRB Commodities Index a fermé à <strong>352.12</strong>, en hausse de +4.53% en une seule journée vendredi. <strong>Parallèle 2022 :</strong> le WTI est passé de 55–60$ en décembre à 100–105$ aujourd'hui. En 2022, le même mouvement avait mené à un pic de 120–125$. Si le parallèle tient, WTI pourrait viser <strong>115–125$</strong> dans les 3 prochains mois.</p>
+    </div>
+
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Commodité</th><th>Prix</th><th>Semaine</th><th>Mois</th><th>Trend</th><th>PWR%</th></tr></thead>
+        <tbody>
+          <tr><td>WTI</td><td>100.38$</td><td style="color:#10b981;font-weight:700;">+42.1%</td><td style="color:#10b981;font-weight:700;">+58.2%</td><td class="bull">BULL</td><td>92.6%</td></tr>
+          <tr><td>Brent</td><td>104.03$</td><td style="color:#10b981;font-weight:700;">+34.7%</td><td style="color:#10b981;font-weight:700;">+52.3%</td><td class="bull">BULL</td><td>—</td></tr>
+          <tr><td>Heating Oil</td><td>3.62$</td><td style="color:#10b981;font-weight:700;">+40.1%</td><td style="color:#10b981;font-weight:700;">+69.5%</td><td class="bull">BULL</td><td>71.8%</td></tr>
+          <tr><td>Essence RBOB</td><td>2.75$</td><td style="color:#10b981;font-weight:700;">+25.5%</td><td style="color:#10b981;font-weight:700;">+52.0%</td><td class="bull">BULL</td><td>90.9%</td></tr>
+          <tr><td>Or (spot)</td><td>5 091$</td><td>—</td><td>—</td><td class="bull">BULL</td><td>38.5%</td></tr>
+          <tr><td>Argent</td><td>84$</td><td>—</td><td>—</td><td class="neu">NEUTRE</td><td>31.6%</td></tr>
+          <tr><td>Blé</td><td>616.75c</td><td>—</td><td>—</td><td class="bull">BULL</td><td>64.9%</td></tr>
+          <tr><td>Soya</td><td>1 201c</td><td>—</td><td>—</td><td class="bull">BULL</td><td>85.4%</td></tr>
+          <tr><td>Gaz naturel</td><td>3.37$</td><td style="color:#10b981;font-weight:700;">+14.1%</td><td style="color:#10b981;font-weight:700;">+8.4%</td><td class="neu">NEUTRE</td><td>84.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="explainer reveal">
+      <div class="explainer-label">📘 PWR% — Power Percentage</div>
+      <p>Mesure où se situe le prix dans sa fourchette. Un PWR% de 92.6% pour le pétrole signifie que le prix est presque au <strong>plafond de sa fourchette</strong>. Mais en AUTOMNE avec un choc géopolitique, les fourchettes peuvent s'élargir vers le haut.</p>
+    </div>
+
+    <div class="pos-section-title reveal">Rotation sectorielle — AUTOMNE en action</div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Secteur</th><th>Ticker</th><th>YTD%</th><th>YTD Rel.</th><th>AUTOMNE</th></tr></thead>
+        <tbody>
+          <tr><td>Énergie</td><td class="tick">XLE</td><td style="color:#10b981;font-weight:700;">+26.53%</td><td>+28.07%</td><td><span class="badge badge-green">LONG</span></td></tr>
+          <tr><td>Staples</td><td class="tick">XLP</td><td style="color:#10b981;font-weight:700;">+10.43%</td><td>+11.97%</td><td><span class="badge badge-green">LONG</span></td></tr>
+          <tr><td>Industriels</td><td class="tick">XLI</td><td style="color:#10b981;font-weight:700;">+9.55%</td><td>+11.09%</td><td><span class="badge badge-green">LONG</span></td></tr>
+          <tr><td>Matériaux</td><td class="tick">XLB</td><td style="color:#10b981;font-weight:700;">+9.94%</td><td>+11.49%</td><td>—</td></tr>
+          <tr><td>Utilities</td><td class="tick">XLU</td><td style="color:#10b981;font-weight:700;">+9.49%</td><td>+11.03%</td><td><span class="badge badge-yellow">NEUTRE</span></td></tr>
+          <tr><td>Immobilier</td><td class="tick">XLRE</td><td style="color:#10b981;font-weight:700;">+6.29%</td><td>+7.84%</td><td>—</td></tr>
+          <tr><td>Comms</td><td class="tick">XLC</td><td>-0.22%</td><td>+1.32%</td><td>—</td></tr>
+          <tr><td>Santé</td><td class="tick">XLV</td><td style="color:#ef4444;font-weight:700;">-1.36%</td><td>+0.18%</td><td>—</td></tr>
+          <tr><td>Tech</td><td class="tick">XLK</td><td style="color:#ef4444;font-weight:700;">-4.64%</td><td>-3.10%</td><td><span class="badge badge-red">SHORT</span></td></tr>
+          <tr><td>Conso Disc.</td><td class="tick">XLY</td><td style="color:#ef4444;font-weight:700;">-4.16%</td><td>-2.62%</td><td><span class="badge badge-red">SHORT</span></td></tr>
+          <tr><td>Financières</td><td class="tick">XLF</td><td style="color:#ef4444;font-weight:700;">-7.67%</td><td>-6.13%</td><td><span class="badge badge-red">SHORT</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="explainer reveal">
+      <div class="explainer-label">📘 Style &amp; facteurs</div>
+      <p>Low Beta <strong>+7.9% YTD</strong> vs High Beta <strong>+0.2%</strong>. Mega Value (MGV) BULL vs Mega Growth (MGK) BEAR. La rotation défensive classique est en plein effet — les investisseurs préfèrent ce qui bouge peu et évitent ce qui bouge beaucoup.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S7 : MONDE -->
+<section id="s7" class="content-section" style="background:var(--bg);">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num reveal-left">07</div>
+      <div class="reveal-right">
+        <div class="section-label">Signaux pays</div>
+        <h2>Propagation mondiale du stress — 2 au 6 mars</h2>
+        <div class="en">Country signals — Geopolitical shock spreading globally</div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>ETF Pays</th><th>Signal</th><th>Screener RR</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td><strong>🇹🇭 THD — Thaïlande</strong></td><td class="bull">BULL</td><td>Score 6 (A+C)</td><td>Meilleur score pays</td></tr>
+          <tr><td><strong>🇹🇷 TUR — Turquie</strong></td><td class="bull">BULL</td><td>Score 5 · RVOL 2.06</td><td>Volume exceptionnel</td></tr>
+          <tr><td><strong>🇸🇬 EWS — Singapour</strong></td><td class="bull">BULL</td><td>Score 5 (A+B)</td><td>Stable</td></tr>
+          <tr><td><strong>🇩🇪 EWG — Allemagne</strong></td><td class="bear">BEAR</td><td>Score 1</td><td>Effondrement 3 jours</td></tr>
+          <tr><td><strong>🇨🇳 KBA — Chine A</strong></td><td class="bear">BEAR</td><td>—</td><td>Choc brutal 1 jour</td></tr>
+          <tr><td><strong>🇦🇪 UAE</strong></td><td class="bear">BEAR</td><td>—</td><td>Conflit direct</td></tr>
+          <tr><td><strong>🇮🇳 GLIN — Inde</strong></td><td class="bear">BEAR</td><td>—</td><td>Importateur pétrole</td></tr>
+          <tr><td><strong>🇨🇴 COLO — Colombie</strong></td><td class="bear">SHORT</td><td>—</td><td>NOUVEAU SHORT</td></tr>
+          <tr><td><strong>🇮🇩 IDX — Indonésie</strong></td><td class="bear">SHORT</td><td>—</td><td>NOUVEAU SHORT</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- S8 : CFTC + CALENDRIER -->
+<section id="s8" class="content-section" style="background:var(--bg2);">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num reveal-left">08</div>
+      <div class="reveal-right">
+        <div class="section-label">Positionnement CFTC · Calendrier</div>
+        <h2>Où sont les spéculateurs?</h2>
+        <div class="en">CFTC positioning — Contrarian indicator for large speculator net positions</div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Actif</th><th>Net Long</th><th>Z-Score 1Y</th><th>Z-Score 2Y</th><th>Lecture</th></tr></thead>
+        <tbody>
+          <tr><td>WTI</td><td style="color:#10b981;font-weight:700;">+247 969</td><td style="color:#ef4444;font-weight:700;">+3.89x</td><td style="color:#ef4444;font-weight:700;">+4.53x</td><td>Long extrême ⚠</td></tr>
+          <tr><td>Or</td><td style="color:#10b981;font-weight:700;">+159 891</td><td>-1.78x</td><td>-1.58x</td><td>Sous-positionné</td></tr>
+          <tr><td>Gaz Naturel</td><td style="color:#ef4444;font-weight:700;">-207 660</td><td>-2.91x</td><td>-3.19x</td><td>Short extrême</td></tr>
+          <tr><td>S&amp;P 500 (ES)</td><td style="color:#ef4444;font-weight:700;">-147 881</td><td>+0.29x</td><td>+0.33x</td><td>Net short actions</td></tr>
+          <tr><td>Nasdaq (NQ)</td><td>+2 524</td><td>-3.25x</td><td>-2.76x</td><td>Sortie massive</td></tr>
+          <tr><td>CAD</td><td style="color:#10b981;font-weight:700;">+17 126</td><td>+2.45x</td><td>+3.41x</td><td>Long extrême CAD</td></tr>
+          <tr><td>VIX</td><td style="color:#ef4444;font-weight:700;">-55 743</td><td>+1.70x</td><td>+1.66x</td><td>Short VIX = complaisant ⚠</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="explainer reveal">
+      <div class="explainer-label">📘 En termes simples</div>
+      <p>Un Z-score de +3.89x sur le WTI signifie que les spéculateurs sont presque <strong>4 écarts-types au-dessus de leur moyenne</strong> d'un an. C'est extrêmement agressif. Quand tout le monde est du même côté du bateau, un retournement peut être violent.</p>
+    </div>
+
+    <div class="pos-section-title reveal">Calendrier de la semaine</div>
+    <div class="cal reveal">
+      <div class="cal-item"><div class="cal-date">Lun 9</div><div><div class="cal-event">AI Data Center Update 14h</div><div class="cal-note">GPU pricing · Hiver neocloud</div></div></div>
+      <div class="cal-item"><div class="cal-date">Mar 10</div><div><div class="cal-event">AVAV earnings Q3 — pre-market</div><div class="cal-note">Triple downgrade · SCAR</div></div></div>
+      <div class="cal-item"><div class="cal-date">Mar 10</div><div><div class="cal-event">Comms Wrap — GOOGL, META, NFLX</div><div class="cal-note">Iran + pub digitale</div></div></div>
+      <div class="cal-item"><div class="cal-date">Mer 11</div><div><div class="cal-event">Géopolitique — Col. McCausland 11h</div><div class="cal-note">Iran / Moyen-Orient</div></div></div>
+      <div class="cal-item"><div class="cal-date">Mer 11</div><div><div class="cal-event">OPEN — Deep dive iBuyer turnaround</div><div class="cal-note"></div></div></div>
+      <div class="cal-item"><div class="cal-date">Jeu 12</div><div><div class="cal-event">ACHC — Nouveau Long Healthcare</div><div class="cal-note">Cible 40–60$ vs 22$</div></div></div>
+      <div class="cal-item"><div class="cal-date">Jeu 12</div><div><div class="cal-event">VMC / MLM Materials 14h</div><div class="cal-note">Construction · pricing</div></div></div>
+      <div class="cal-item"><div class="cal-date">Mar 18</div><div><div class="cal-event">🏦 Fed — Décision taux</div><div class="cal-note">95% statu quo</div></div></div>
+      <div class="cal-item"><div class="cal-date">Mar 18</div><div><div class="cal-event">POET — Conférence OFC</div><div class="cal-note">Celestial AI update</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- S9 : PORTEFEUILLE -->
+<section id="s9" class="content-section" style="background:var(--bg);">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num reveal-left">09</div>
+      <div class="reveal-right">
+        <div class="section-label">Portefeuille PasseGo</div>
+        <h2>Analyse détaillée — 9 mars 2026</h2>
+        <div class="en">Portfolio — Shared for educational purposes only, not investment advice</div>
+      </div>
+    </div>
+
+    <div class="alert alert-yellow reveal">
+      <div class="alert-icon">📝</div>
+      <div>
+        <div class="alert-title">Note du jour — VIX à 29.49</div>
+        <div class="alert-body">Malgré notre grande conviction à long terme, nous avons choisi de <strong>prendre profit sur PLPC, ENS, AMKR et HII</strong>, et de <strong>réduire KTOS de moitié</strong>. Dès que le marché se calmera, nous revisiterons ces positions. Et oui — nous avons manqué le bateau sur l'énergie. Tout s'est passé très vite. Nos thèmes préférés restent intacts : défense canadienne, défense européenne, défense américaine, industriels du réseau électrique (grid) et espace. Nous sommes pleinement conscients que notre exposition à l'espace va nous faire vivre des émotions fortes. <strong>VIX à 30 = on ne joue pas aux héros. La préservation du capital, toujours.</strong></div>
+      </div>
+    </div>
+
+    <div class="pos-section-title reveal">Positions de base — FNB et Or physique</div>
+    <div class="reveal">
+      <div class="pos"><div class="pos-left"><div class="pos-tick">HECA</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Énergie CA</div><div class="pos-name">USD · Aligné AUTOMNE</div></div></div><div class="pos-right"><div class="pos-weight">10.0%</div><div class="pos-prices"><div class="pos-cur">30.08$</div><div class="pos-buy">Achat : 29.70$</div></div><div class="pos-rend pos-up">+1.28%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">HEFT</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Tech / Infra FNB</div><div class="pos-name">USD · Sous pression</div></div></div><div class="pos-right"><div class="pos-weight">5.0%</div><div class="pos-prices"><div class="pos-cur">26.90$</div><div class="pos-buy">Achat : 26.98$</div></div><div class="pos-rend pos-dn">-0.30%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">PINK</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Santé simplifiée</div><div class="pos-name">USD · OutBucket</div></div></div><div class="pos-right"><div class="pos-weight">5.0%</div><div class="pos-prices"><div class="pos-cur">34.43$</div><div class="pos-buy">Achat : 35.20$</div></div><div class="pos-rend pos-dn">-2.19%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">PHYS.TO</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Or physique</div><div class="pos-name">CAD · Signal Fort 3/3</div></div></div><div class="pos-right"><div class="pos-weight">5.0%</div><div class="pos-prices"><div class="pos-cur">53.29$</div><div class="pos-buy">Achat : 53.42$</div></div><div class="pos-rend pos-dn">-0.24%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">WDEF</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Low vol défensif</div><div class="pos-name">USD · AUTOMNE</div></div></div><div class="pos-right"><div class="pos-weight">2.0%</div><div class="pos-prices"><div class="pos-cur">32.65$</div><div class="pos-buy">Achat : 32.72$</div></div><div class="pos-rend pos-dn">-0.21%</div></div></div>
+    </div>
+
+    <div class="pos-section-title reveal">Convictions fortes — Défense &amp; Espace</div>
+    <div class="reveal">
+      <div class="pos"><div class="pos-left"><div class="pos-tick">KTOS</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Défense américaine</div><div class="pos-name">USD · Double bagage</div></div></div><div class="pos-right"><div class="pos-weight">2.5%</div><div class="pos-prices"><div class="pos-cur">87.00$</div><div class="pos-buy">Achat : 40.93$</div></div><div class="pos-rend pos-up" style="font-size:16px;">+112.56%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">RKLB</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Espace / lanceurs</div><div class="pos-name">USD · Momentum fort</div></div></div><div class="pos-right"><div class="pos-weight">5.0%</div><div class="pos-prices"><div class="pos-cur">70.11$</div><div class="pos-buy">Achat : 38.35$</div></div><div class="pos-rend pos-up" style="font-size:16px;">+82.82%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">LASR</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Lasers défense</div><div class="pos-name">USD · Accélère</div></div></div><div class="pos-right"><div class="pos-weight">5.0%</div><div class="pos-prices"><div class="pos-cur">58.64$</div><div class="pos-buy">Achat : 41.90$</div></div><div class="pos-rend pos-up">+39.95%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">SYNA</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Semi IoT</div><div class="pos-name">USD · Pression court terme</div></div></div><div class="pos-right"><div class="pos-weight">4.0%</div><div class="pos-prices"><div class="pos-cur">72.00$</div><div class="pos-buy">Achat : 77.10$</div></div><div class="pos-rend pos-dn">-6.61%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">ITRI</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Infra intelligente</div><div class="pos-name">USD · Stable</div></div></div><div class="pos-right"><div class="pos-weight">4.0%</div><div class="pos-prices"><div class="pos-cur">91.25$</div><div class="pos-buy">Achat : 93.20$</div></div><div class="pos-rend pos-dn">-2.09%</div></div></div>
+    </div>
+
+    <div class="pos-section-title reveal">Positions satellites — 2% chacune</div>
+    <div class="reveal">
+      <div class="pos"><div class="pos-left"><div class="pos-tick">LEU</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Uranium</div><div class="pos-name">USD · OutBucket URA</div></div></div><div class="pos-right"><div class="pos-weight">2.0%</div><div class="pos-prices"><div class="pos-cur">188.89$</div><div class="pos-buy">Achat : 182.47$</div></div><div class="pos-rend pos-up">+3.52%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">OSS</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Espace radar</div><div class="pos-name">USD · Niche défense</div></div></div><div class="pos-right"><div class="pos-weight">2.0%</div><div class="pos-prices"><div class="pos-cur">8.41$</div><div class="pos-buy">Achat : 6.95$</div></div><div class="pos-rend pos-up">+21.01%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">PL</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Imagerie satellite</div><div class="pos-name">USD · Défense</div></div></div><div class="pos-right"><div class="pos-weight">2.0%</div><div class="pos-prices"><div class="pos-cur">25.28$</div><div class="pos-buy">Achat : 20.94$</div></div><div class="pos-rend pos-up">+20.73%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">CSCO</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Infra réseau</div><div class="pos-name">USD · Dividendes</div></div></div><div class="pos-right"><div class="pos-weight">2.0%</div><div class="pos-prices"><div class="pos-cur">78.64$</div><div class="pos-buy">Achat : 73.61$</div></div><div class="pos-rend pos-up">+6.83%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">MDA.TO</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Robotique spatiale CA</div><div class="pos-name">CAD</div></div></div><div class="pos-right"><div class="pos-weight">2.0%</div><div class="pos-prices"><div class="pos-cur">40.43$</div><div class="pos-buy">Achat : 33.18$</div></div><div class="pos-rend pos-up">+21.85%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">IRDM</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Télécom satellite IoT</div><div class="pos-name">USD</div></div></div><div class="pos-right"><div class="pos-weight">2.0%</div><div class="pos-prices"><div class="pos-cur">24.01$</div><div class="pos-buy">Achat : 19.52$</div></div><div class="pos-rend pos-up">+23.00%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">MAL.TO</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Magellan Aero CA</div><div class="pos-name">CAD</div></div></div><div class="pos-right"><div class="pos-weight">2.0%</div><div class="pos-prices"><div class="pos-cur">24.60$</div><div class="pos-buy">Achat : 19.82$</div></div><div class="pos-rend pos-up">+24.12%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">FTG.TO</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Firan Tech défense CA</div><div class="pos-name">CAD</div></div></div><div class="pos-right"><div class="pos-weight">2.0%</div><div class="pos-prices"><div class="pos-cur">19.31$</div><div class="pos-buy">Achat : 15.10$</div></div><div class="pos-rend pos-up">+27.88%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">EIF.TO</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Exchange Income</div><div class="pos-name">CAD · Aviation</div></div></div><div class="pos-right"><div class="pos-weight">2.0%</div><div class="pos-prices"><div class="pos-cur">101.04$</div><div class="pos-buy">Achat : 97.50$</div></div><div class="pos-rend pos-up">+3.63%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">CGY.TO</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Calian défense / santé CA</div><div class="pos-name">CAD</div></div></div><div class="pos-right"><div class="pos-weight">2.0%</div><div class="pos-prices"><div class="pos-cur">83.34$</div><div class="pos-buy">Achat : 68.34$</div></div><div class="pos-rend pos-up">+21.95%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">LUNR</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Intuitive Machines</div><div class="pos-name">USD · Espace</div></div></div><div class="pos-right"><div class="pos-weight">2.0%</div><div class="pos-prices"><div class="pos-cur">17.63$</div><div class="pos-buy">Achat : 15.65$</div></div><div class="pos-rend pos-up">+12.65%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">MITK</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">IA / identité numérique</div><div class="pos-name">USD</div></div></div><div class="pos-right"><div class="pos-weight">2.0%</div><div class="pos-prices"><div class="pos-cur">14.65$</div><div class="pos-buy">Achat : 12.84$</div></div><div class="pos-rend pos-up">+14.10%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">RDWR</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Cybersécurité Israël</div><div class="pos-name">USD</div></div></div><div class="pos-right"><div class="pos-weight">2.0%</div><div class="pos-prices"><div class="pos-cur">24.72$</div><div class="pos-buy">Achat : 22.50$</div></div><div class="pos-rend pos-up">+9.87%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">AX</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Axos Financial</div><div class="pos-name">USD · Banque numérique</div></div></div><div class="pos-right"><div class="pos-weight">2.0%</div><div class="pos-prices"><div class="pos-cur">86.14$</div><div class="pos-buy">Achat : 86.30$</div></div><div class="pos-rend pos-dn">-0.19%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">PCT</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">PureCycle</div><div class="pos-name">USD · Recyclage plastique</div></div></div><div class="pos-right"><div class="pos-weight">2.0%</div><div class="pos-prices"><div class="pos-cur">6.09$</div><div class="pos-buy">Achat : 6.03$</div></div><div class="pos-rend pos-up">+1.00%</div></div></div>
+      <div class="pos"><div class="pos-left"><div class="pos-tick">KXIAY</div><div><div style="font-size:12px;font-weight:600;color:var(--text2)">Kioxia mémoire NAND</div><div class="pos-name">USD</div></div></div><div class="pos-right"><div class="pos-weight">1.0%</div><div class="pos-prices"><div class="pos-cur">12.14$</div><div class="pos-buy">Achat : 12.74$</div></div><div class="pos-rend pos-dn">-4.71%</div></div></div>
+    </div>
+
+    <div class="three-col reveal" style="margin-top:28px;">
+      <div class="voyant"><div class="voyant-label">Positions actives</div><div class="voyant-val">26</div><div class="voyant-note">~78% investi</div></div>
+      <div class="voyant"><div class="voyant-label">Positions positives</div><div class="voyant-val v-green">21/26</div><div class="voyant-note">81% du book en gain</div></div>
+      <div class="voyant"><div class="voyant-label">Meilleure position</div><div class="voyant-val v-green" style="font-size:20px;">KTOS</div><div class="voyant-note">+112.56%</div></div>
+      <div class="voyant"><div class="voyant-label">Positions négatives</div><div class="voyant-val v-red">5/26</div><div class="voyant-note">Pertes &lt; 7%</div></div>
+      <div class="voyant"><div class="voyant-label">Encaisse</div><div class="voyant-val">~22%</div><div class="voyant-note">Préservation AUTOMNE</div></div>
+      <div class="voyant"><div class="voyant-label">Expo. défense/espace</div><div class="voyant-val">~25.5%</div><div class="voyant-note">Thème central</div></div>
+    </div>
+
+    <div class="explainer reveal">
+      <div class="explainer-label">📘 Rappel important</div>
+      <p>Notre portefeuille est partagé uniquement à titre éducatif pour montrer comment nous appliquons le processus RegimeRadar à nos propres décisions. Ce n'est PAS une recommandation d'acheter ou de vendre quoi que ce soit. Chaque personne a une situation financière unique — consultez un professionnel qualifié avant d'investir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S10 : PLAN D'ACTION -->
+<section id="s10" class="content-section" style="background:var(--bg2);">
+  <div class="inner">
+    <div class="section-header">
+      <div class="section-num reveal-left">10</div>
+      <div class="reveal-right">
+        <div class="section-label">Synthèse finale</div>
+        <h2>Plan d'action — Automne Triple</h2>
+        <div class="en">Action plan — Capital preservation mode, regime confirmed Q1+Q2+Q3</div>
+      </div>
+    </div>
+
+    <div class="quote-block reveal">
+      <p>« Le processus avant tout — ni pessimiste ni optimiste, juste honnêteté et vérité. »</p>
+    </div>
+
+    <div class="regime-banner reveal">
+      <div class="regime-label">Statut · 9 mars 2026</div>
+      <div class="regime-title">AUTOMNE TRIPLE CONFIRMÉ</div>
+      <div class="regime-sub">CPI Nowcast à 2.86%, estimation Q2 à +60 bps en une semaine. Les 3 indices US sont en Trend BEAR. Les financières au positionnement le plus baissier jamais enregistré (17/0). Pétrole à 100$ — parallèle 2022 suggère un pic vers 120–125$. La Fed ne bougera pas avant juillet.</div>
+    </div>
+
+    <div class="action-list reveal">
+      <div class="action-item"><div class="action-num">1</div><div class="action-text"><strong>Réduire l'exposition equity</strong> — SPX Trade+Trend cassés = statut « mauvais ». Dans notre portefeuille, nous utilisons chaque rallye pour alléger, pas pour renforcer.</div></div>
+      <div class="action-item"><div class="action-num">2</div><div class="action-text"><strong>Maintenir et renforcer les longs AUTOMNE</strong> — BNO, XLE, OIH, GLD, SLV, XLI. Nous avons ajouté WEAT et NORW comme nouvelles positions.</div></div>
+      <div class="action-item"><div class="action-num">3</div><div class="action-text"><strong>Maintenir les shorts</strong> — XLK, XLF, XLY, SKYY, CIBR. Le short XLF avec 17 positions est la plus haute conviction de notre book.</div></div>
+      <div class="action-item"><div class="action-num">4</div><div class="action-text"><strong>Position RUT/IWM liquidée</strong> — Trade+Trend cassés, régime AUTOMNE hostile aux small caps.</div></div>
+      <div class="action-item"><div class="action-num">5</div><div class="action-text"><strong>Surveiller le VIX à 30</strong> — Si le VIX casse 30 et s'y maintient, le régime de volatilité change et les fourchettes s'élargiront encore.</div></div>
+      <div class="action-item"><div class="action-num">6</div><div class="action-text"><strong>TLT = position expérimentale</strong> — Pari sur le ralentissement. Stop si le 10Y casse 4.20% à la hausse en Trend.</div></div>
+    </div>
+
+    <div class="hier-grid reveal">
+      <div class="hier hier-warn">
+        <div class="hier-h">⚡ TRADE · &lt; 3 semaines</div>
+        <div class="hier-val">Détérioration</div>
+        <div class="hier-desc">Les mouvements à court terme sont sous pression. Avertissement actif — ne pas forcer d'entrées.</div>
+      </div>
+      <div class="hier hier-confirm">
+        <div class="hier-h">📈 TREND · &gt; 3 mois</div>
+        <div class="hier-val">🍂 Automne · 85%+</div>
+        <div class="hier-desc">Direction fondamentale confirmée. Le régime est structurel, pas temporaire.</div>
+      </div>
+      <div class="hier hier-watch">
+        <div class="hier-h">🌐 TAIL · &lt; 3 ans</div>
+        <div class="hier-val">Sommet oct. 2025</div>
+        <div class="hier-desc">Le cycle long a atteint son sommet en octobre 2025. À surveiller pour la transition vers l'Hiver.</div>
+      </div>
+    </div>
+
+    <div class="next-report reveal">
+      <div>
+        <div class="next-label">Prochain rapport</div>
+        <div class="next-title">Lundi 16 mars 2026 · 7h30 EST</div>
+        <div class="next-sub">Parution chaque lundi matin — bilan de la semaine + setup macro</div>
+      </div>
+      <div class="next-icon">📡</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-logo">PasseGo · Salle de Guerre</div>
+  <p>Baromètre PasseGo · Rapport du 9 mars 2026 · Mise à jour finale 11h30 EST</p>
+  <div class="disclaimer">⚠️ PasseGo est une publication éducative — pas des conseils financiers, fiscaux ou juridiques. Nous partageons notre portefeuille à titre informatif seulement. Consultez toujours un professionnel qualifié avant d'investir. Nous pouvons détenir des positions dans les titres discutés. Non agréés par l'AMF.</div>
+  <div class="sources">Sources : Hedgeye Risk Management (Macro Show · Signal Correction 09h04 · The Call Financials 10h54 · 3 Removals 10h30 · ETF Pro 10h45) · Tier1Alpha (Gamma · VRP) · MFR (Overview · Volatility · Futures) · CFTC Positioning · RegimeRadar Screener. Toutes les données sont du 9 mars 2026.</div>
+</footer>
+
+<script>
+const bar = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  bar.style.width = (window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100) + '%';
+});
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.stagger').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
